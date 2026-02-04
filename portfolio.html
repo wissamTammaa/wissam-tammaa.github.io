@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eng. Wissam Tammaa | PLC Programmer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0f1a;
+            --secondary: #141b2d;
+            --accent-blue: #00d4ff;
+            --accent-orange: #ff6b35;
+            --accent-green: #00ff88;
+            --text-primary: #ffffff;
+            --text-secondary: #8892b0;
+            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+            transition: direction 0.3s ease;
+        }
+
+        body.en, body.de {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+
+        body.en .nav-links a::after,
+        body.de .nav-links a::after {
+            right: auto;
+            left: 0;
+        }
+
+        .circuit-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: 
+                linear-gradient(var(--accent-blue) 1px, transparent 1px),
+                linear-gradient(90deg, var(--accent-blue) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 15, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            display: flex;
+            background: var(--secondary);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 0.8rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--gradient-1);
+            color: var(--primary);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--accent-blue);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 8px;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            color: var(--accent-blue);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .plc-visual {
+            position: absolute;
+            left: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 500px;
+            opacity: 0.15;
+        }
+
+        body.en .plc-visual,
+        body.de .plc-visual {
+            left: auto;
+            right: 5%;
+        }
+
+        .plc-box {
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent-blue);
+            border-radius: 10px;
+            position: relative;
+            background: rgba(0, 212, 255, 0.02);
+        }
+
+        .plc-led {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        .plc-led:nth-child(1) { top: 20px; right: 20px; background: var(--accent-green); animation-delay: 0s; }
+        .plc-led:nth-child(2) { top: 20px; right: 45px; background: var(--accent-orange); animation-delay: 0.3s; }
+        .plc-led:nth-child(3) { top: 20px; right: 70px; background: var(--accent-blue); animation-delay: 0.6s; }
+        .plc-led:nth-child(4) { top: 50px; right: 20px; background: var(--accent-green); animation-delay: 0.9s; }
+        .plc-led:nth-child(5) { top: 50px; right: 45px; background: var(--accent-orange); animation-delay: 1.2s; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
+            50% { opacity: 0.3; box-shadow: none; }
+        }
+
+        .stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .companies-worked {
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .companies-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .companies-grid {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .company-item {
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .company-item:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        section {
+            padding: 8rem 10%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-item {
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .skill-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        #projects {
+            background: var(--secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--primary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15);
+        }
+
+        .project-image {
+            height: 160px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .project-icon {
+            font-size: 3.5rem;
+            z-index: 1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-category {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-client {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .project-location {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.25rem 0.7rem;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: var(--accent-blue);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tag.country-de {
+            background: rgba(255, 204, 0, 0.15);
+            color: #ffcc00;
+        }
+
+        .tag.country-uk {
+            background: rgba(207, 20, 43, 0.15);
+            color: #ff6b6b;
+        }
+
+        #contact {
+            background: var(--secondary);
+        }
+
+        .contact-simple {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-simple p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2rem;
+            background: var(--primary);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .contact-link-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-link-text {
+            text-align: right;
+        }
+
+        body.en .contact-link-text,
+        body.de .contact-link-text {
+            text-align: left;
+        }
+
+        .contact-link-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-link-value {
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        footer {
+            padding: 2rem 10%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hide/Show language content */
+        .lang-ar, .lang-en, .lang-de {
+            transition: opacity 0.3s ease;
+        }
+
+        body:not(.en):not(.de) .lang-en,
+        body:not(.en):not(.de) .lang-de {
+            display: none;
+        }
+
+        body.en .lang-ar,
+        body.en .lang-de {
+            display: none;
+        }
+
+        body.de .lang-ar,
+        body.de .lang-en {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .plc-visual { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding: 0 5%; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; }
+            .stats { flex-direction: column; gap: 2rem; }
+            section { padding: 4rem 5%; }
+            .section-title { font-size: 2rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-links { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-bg"></div>
+
+    <nav>
+        <div class="logo">&lt;PLC/&gt;</div>
+        <div class="nav-center">
+            <ul class="nav-links">
+                <li><a href="#home"><span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span><span class="lang-de">Startseite</span></a></li>
+                <li><a href="#about"><span class="lang-ar">نبذة عني</span><span class="lang-en">About</span><span class="lang-de">Über mich</span></a></li>
+                <li><a href="#projects"><span class="lang-ar">المشاريع</span><span class="lang-en">Projects</span><span class="lang-de">Projekte</span></a></li>
+                <li><a href="#contact"><span class="lang-ar">تواصل</span><span class="lang-en">Contact</span><span class="lang-de">Kontakt</span></a></li>
+            </ul>
+        </div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="ar">عربي</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="plc-visual">
+            <div class="plc-box">
+                <div class="plc-led"></div>
+                <div class="plc-led"></div>
+                <div class="plc-led"></div>
+                <div class="plc-led"></div>
+                <div class="plc-led"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <span class="hero-badge">
+                <span class="lang-ar">⚡ مهندس أتمتة صناعية | ألمانيا</span>
+                <span class="lang-en">⚡ Industrial Automation Engineer | Germany</span>
+                <span class="lang-de">⚡ Industrieautomatisierungsingenieur | Deutschland</span>
+            </span>
+            <h1>
+                <span class="lang-ar">
+                    م.وسام طماع
+                    <br>
+                    مهندس <span class="highlight">برمجة PLC</span>
+                </span>
+                <span class="lang-en">
+                    Eng. Wissam Tammaa
+                    <br>
+                    <span class="highlight">PLC Programmer</span>
+                </span>
+                <span class="lang-de">
+                    Ing. Wissam Tammaa
+                    <br>
+                    <span class="highlight">SPS-Programmierer</span>
+                </span>
+            </h1>
+            <p>
+                <span class="lang-ar">
+                    مهندس كهرباء متخصص في برمجة أنظمة التحكم المنطقي القابل للبرمجة (PLC) 
+                    وتصميم حلول الأتمتة الصناعية. شاركت في تنفيذ مشاريع لكبرى الشركات العالمية.
+                </span>
+                <span class="lang-en">
+                    Electrical engineer specialized in PLC programming and industrial automation solutions. 
+                    I have participated in projects for major global companies.
+                </span>
+                <span class="lang-de">
+                    Elektroingenieur spezialisiert auf SPS-Programmierung und industrielle Automatisierungslösungen. 
+                    Ich habe an Projekten für große internationale Unternehmen mitgewirkt.
+                </span>
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">
+                    <span class="lang-ar">استعرض مشاريعي</span>
+                    <span class="lang-en">View Projects</span>
+                    <span class="lang-de">Projekte ansehen</span>
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    <span class="lang-ar">تواصل معي</span>
+                    <span class="lang-en">Contact Me</span>
+                    <span class="lang-de">Kontakt</span>
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">
+                        <span class="lang-ar">مشروع</span>
+                        <span class="lang-en">Projects</span>
+                        <span class="lang-de">Projekte</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">
+                        <span class="lang-ar">شركات عالمية</span>
+                        <span class="lang-en">Global Companies</span>
+                        <span class="lang-de">Globale Unternehmen</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="companies-worked">
+                <div class="companies-title">
+                    <span class="lang-ar">شاركت في مشاريع لـ</span>
+                    <span class="lang-en">Worked on projects for</span>
+                    <span class="lang-de">Projektbeteiligung bei</span>
+                </div>
+                <div class="companies-grid">
+                    <span class="company-item">Mercedes-Benz</span>
+                    <span class="company-item">Volkswagen</span>
+                    <span class="company-item">Airbus</span>
+                    <span class="company-item">Amazon</span>
+                    <span class="company-item">ZF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <span class="section-tag">// <span class="lang-ar">من أنا</span><span class="lang-en">About Me</span><span class="lang-de">Über mich</span></span>
+            <h2 class="section-title">
+                <span class="lang-ar">نبذة عني</span>
+                <span class="lang-en">About Me</span>
+                <span class="lang-de">Über mich</span>
+            </h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="lang-ar">
+                    مهندس كهرباء متخصص في برمجة وتصميم أنظمة التحكم الصناعي (PLC) 
+                    أعمل حالياً في ألمانيا في مجال الأتمتة الصناعية.
+                </p>
+                <p class="lang-ar">
+                    خلال مسيرتي المهنية، شاركت في تنفيذ مشاريع متنوعة لكبرى الشركات العالمية 
+                    مثل Mercedes-Benz و Volkswagen و Airbus و Amazon في قطاعات 
+                    صناعة السيارات، الطيران، والخدمات اللوجستية.
+                </p>
+
+                <p class="lang-en">
+                    Electrical engineer specialized in PLC programming and industrial control systems design. 
+                    Currently working in Germany in the field of industrial automation.
+                </p>
+                <p class="lang-en">
+                    Throughout my career, I have participated in various projects for major global companies 
+                    such as Mercedes-Benz, Volkswagen, Airbus, and Amazon in automotive, 
+                    aerospace, and logistics sectors.
+                </p>
+
+                <p class="lang-de">
+                    Elektroingenieur spezialisiert auf SPS-Programmierung und Steuerungssystemdesign. 
+                    Derzeit tätig in Deutschland im Bereich der industriellen Automatisierung.
+                </p>
+                <p class="lang-de">
+                    Im Laufe meiner Karriere habe ich an verschiedenen Projekten für große internationale Unternehmen 
+                    wie Mercedes-Benz, Volkswagen, Airbus und Amazon in den Bereichen Automobil, 
+                    Luft- und Raumfahrt sowie Logistik mitgewirkt.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">⚙️</div>
+                    <div class="skill-name">Siemens TIA Portal</div>
+                    <div class="skill-desc">S7-1500, S7-1200, S7-300</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🖥️</div>
+                    <div class="skill-name">HMI/SCADA</div>
+                    <div class="skill-desc">WinCC, Visualization</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🌐</div>
+                    <div class="skill-name">Industrial Networks</div>
+                    <div class="skill-desc">Profinet, Profibus, Ethernet</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🔧</div>
+                    <div class="skill-name">Beckhoff TwinCAT</div>
+                    <div class="skill-desc">PLC & Motion Control</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <span class="section-tag">// <span class="lang-ar">خبراتي</span><span class="lang-en">Experience</span><span class="lang-de">Erfahrung</span></span>
+            <h2 class="section-title">
+                <span class="lang-ar">المشاريع التي شاركت فيها</span>
+                <span class="lang-en">Projects I Participated In</span>
+                <span class="lang-de">Projekte, an denen ich mitgewirkt habe</span>
+            </h2>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">⚡</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">صناعة السيارات</span>
+                        <span class="lang-en">Automotive</span>
+                        <span class="lang-de">Automobilindustrie</span>
+                    </span>
+                    <h3 class="project-title">e-Powertrain Assembly</h3>
+                    <div class="project-client">ZF Group</div>
+                    <div class="project-location">📍 Saarbrücken, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">EV</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">🚗</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">صناعة السيارات</span>
+                        <span class="lang-en">Automotive</span>
+                        <span class="lang-de">Automobilindustrie</span>
+                    </span>
+                    <h3 class="project-title">Engine Assembly</h3>
+                    <div class="project-client">Mercedes-Benz</div>
+                    <div class="project-location">📍 Mannheim, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Assembly</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">🎯</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">صناعة السيارات</span>
+                        <span class="lang-en">Automotive</span>
+                        <span class="lang-de">Automobilindustrie</span>
+                    </span>
+                    <h3 class="project-title">Steering System</h3>
+                    <div class="project-client">Volkswagen</div>
+                    <div class="project-location">📍 Braunschweig, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Precision</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">🔌</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">إلكترونيات</span>
+                        <span class="lang-en">Electronics</span>
+                        <span class="lang-de">Elektronik</span>
+                    </span>
+                    <h3 class="project-title">Engine ECU Assembly</h3>
+                    <div class="project-client">Automotive Electronics</div>
+                    <div class="project-location">📍 Kassel, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Electronics</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">🔩</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">صناعة السيارات</span>
+                        <span class="lang-en">Automotive</span>
+                        <span class="lang-de">Automobilindustrie</span>
+                    </span>
+                    <h3 class="project-title">Gear Systems</h3>
+                    <div class="project-client">Stelter</div>
+                    <div class="project-location">📍 Bremen, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Transmission</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">✈️</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">صناعة الطيران</span>
+                        <span class="lang-en">Aerospace</span>
+                        <span class="lang-de">Luft- und Raumfahrt</span>
+                    </span>
+                    <h3 class="project-title">A380 Assembly Line</h3>
+                    <div class="project-client">Airbus</div>
+                    <div class="project-location">📍 Hamburg, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Aerospace</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">📦</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">الخدمات اللوجستية</span>
+                        <span class="lang-en">Logistics</span>
+                        <span class="lang-de">Logistik</span>
+                    </span>
+                    <h3 class="project-title">Logistics Systems</h3>
+                    <div class="project-client">Amazon</div>
+                    <div class="project-location">📍 Paderborn, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Warehouse</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">📦</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">الخدمات اللوجستية</span>
+                        <span class="lang-en">Logistics</span>
+                        <span class="lang-de">Logistik</span>
+                    </span>
+                    <h3 class="project-title">Logistics Systems</h3>
+                    <div class="project-client">Amazon</div>
+                    <div class="project-location">📍 Durham, England</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag country-uk">🇬🇧</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon">📦</div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        <span class="lang-ar">الخدمات اللوجستية</span>
+                        <span class="lang-en">Logistics</span>
+                        <span class="lang-de">Logistik</span>
+                    </span>
+                    <h3 class="project-title">Logistics Systems</h3>
+                    <div class="project-client">Amazon</div>
+                    <div class="project-location">📍 Achim, Germany</div>
+                    <div class="project-tags">
+                        <span class="tag">Siemens</span>
+                        <span class="tag">Fulfillment</span>
+                        <span class="tag country-de">🇩🇪</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <span class="section-tag">// <span class="lang-ar">تواصل</span><span class="lang-en">Contact</span><span class="lang-de">Kontakt</span></span>
+            <h2 class="section-title">
+                <span class="lang-ar">تواصل معي</span>
+                <span class="lang-en">Get In Touch</span>
+                <span class="lang-de">Kontaktieren Sie mich</span>
+            </h2>
+        </div>
+
+        <div class="contact-simple">
+            <p>
+                <span class="lang-ar">يسعدني التواصل معك للنقاش حول فرص العمل أو التعاون المهني</span>
+                <span class="lang-en">I'd be happy to connect with you to discuss job opportunities or professional collaboration</span>
+                <span class="lang-de">Ich freue mich auf Ihre Kontaktaufnahme bezüglich beruflicher Möglichkeiten oder Zusammenarbeit</span>
+            </p>
+            <div class="contact-links">
+                <a href="mailto:W.t.86@hotmail.com" class="contact-link">
+                    <div class="contact-link-icon">📧</div>
+                    <div class="contact-link-text">
+                        <div class="contact-link-label">
+                            <span class="lang-ar">البريد الإلكتروني</span>
+                            <span class="lang-en">Email</span>
+                            <span class="lang-de">E-Mail</span>
+                        </div>
+                        <div class="contact-link-value">W.t.86@hotmail.com</div>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/wissam-tammaa-8a31856a/" target="_blank" class="contact-link">
+                    <div class="contact-link-icon">💼</div>
+                    <div class="contact-link-text">
+                        <div class="contact-link-label">LinkedIn</div>
+                        <div class="contact-link-value">Eng. Wissam Tammaa</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">
+            © 2026 | Eng. Wissam Tammaa
+        </p>
+    </footer>
+
+    <script>
+        // Language Switcher
+        const langBtns = document.querySelectorAll('.lang-btn');
+        const body = document.body;
+        const html = document.documentElement;
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.dataset.lang;
+                
+                // Update active button
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Remove all language classes
+                body.classList.remove('en', 'de');
+                
+                // Update body class and direction
+                if (lang === 'en') {
+                    body.classList.add('en');
+                    html.setAttribute('lang', 'en');
+                    html.setAttribute('dir', 'ltr');
+                } else if (lang === 'de') {
+                    body.classList.add('de');
+                    html.setAttribute('lang', 'de');
+                    html.setAttribute('dir', 'ltr');
+                } else {
+                    html.setAttribute('lang', 'ar');
+                    html.setAttribute('dir', 'rtl');
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 15, 26, 0.98)';
+            } else {
+                nav.style.background = 'rgba(10, 15, 26, 0.9)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .skill-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
